@@ -1,4 +1,5 @@
 import React from 'react';
+import VirtualTourIntegration from '@/components/innovation/VirtualTourIntegration';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight, Bed, Users, Wifi, Wind, Tv, Coffee } from 'lucide-react';
@@ -151,6 +152,10 @@ const RoomsPreview = () => {
           ))}
         </div>
       </div>
+      <VirtualTourIntegration 
+  roomId="1" 
+  roomName="Chambre Double Standard" 
+/>
     </section>
   );
 };
