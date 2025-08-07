@@ -137,10 +137,14 @@ const RoomsPreview = () => {
                 <div className="p-6">
                   <h3 className="font-semibold text-lg mb-2">Chambre Double {i}</h3>
                   <p className="text-muted-foreground text-sm mb-4">Confort et élégance</p>
-                  <div className="flex justify-between items-center">
-                    <span className="text-primary font-bold">20 000 FCFA</span>
-                    <Button size="sm" variant="outline">Détails</Button>
-                  </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-primary font-bold">20 000 FCFA</span>
+                      <Button asChild size="sm" variant="outline">
+                        <Link to={`/chambre/${i}`}>
+                          Détails
+                        </Link>
+                      </Button>
+                    </div>
                 </div>
               </CardContent>
             </Card>

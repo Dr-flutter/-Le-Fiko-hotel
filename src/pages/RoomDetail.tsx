@@ -26,6 +26,7 @@ import {
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import hotelRoom from '@/assets/hotel-room.jpg';
+import { roomsData } from '@/data/rooms';
 
 const RoomDetail = () => {
   const { id } = useParams();
@@ -34,39 +35,8 @@ const RoomDetail = () => {
   const [guests, setGuests] = useState('2');
   const [nights, setNights] = useState(1);
 
-  const room = {
-    id: parseInt(id || '1'),
-    name: "Chambre Double Standard",
-    type: "double",
-    price: 20000,
-    capacity: 2,
-    size: 25,
-    bedType: "Lit double King Size",
-    images: [hotelRoom, hotelRoom, hotelRoom, hotelRoom],
-    amenities: [
-      { name: "Wi-Fi gratuit", icon: <Wifi className="w-5 h-5" />, included: true },
-      { name: "Climatisation", icon: <Wind className="w-5 h-5" />, included: true },
-      { name: "TV écran plat", icon: <Tv className="w-5 h-5" />, included: true },
-      { name: "Minibar", icon: <Coffee className="w-5 h-5" />, included: true },
-      { name: "Balcon privé", icon: <MapPin className="w-5 h-5" />, included: true },
-      { name: "Salle de bain privée", icon: <Bath className="w-5 h-5" />, included: true },
-      { name: "Articles de toilette", icon: <Bath className="w-5 h-5" />, included: true },
-      { name: "Bureau de travail", icon: <Bath className="w-5 h-5" />, included: true },
-      { name: "Coffre-fort", icon: <Bath className="w-5 h-5" />, included: false },
-      { name: "Service d'étage 24h", icon: <Bath className="w-5 h-5" />, included: true }
-    ],
-    features: [
-      "Vue sur la ville de Douala",
-      "Balcon privé avec mobilier",
-      "Salle de bain avec douche et bidet",
-      "Armoire spacieuse",
-      "Linge de lit de qualité supérieure"
-    ],
-    description: "Cette chambre double élégante offre un confort optimal avec ses 25m² d'espace de vie. Dotée d'un lit King Size, elle dispose d'un balcon privé offrant une vue imprenable sur la ville de Douala. La salle de bain moderne est équipée d'une douche, d'un bidet et d'articles de toilette de qualité.",
-    rating: 4.5,
-    reviews: 127,
-    available: true
-  };
+  const roomId = parseInt(id || '1');
+  const room = roomsData.find(r => r.id === roomId) || roomsData[0];
 
   const totalPrice = room.price * nights;
 
